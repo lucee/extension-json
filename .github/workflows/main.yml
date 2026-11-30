@@ -68,11 +68,18 @@ jobs:
             target/*.lex
             !target/*.lite.lex
 
+      - name: Lucee test branch
+        id: lucee-branch
+        env:
+          QUERY: ${{ matrix.lucee.query }}
+        run: echo "ref=${QUERY%%/*}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout Lucee
         uses: actions/checkout@v4
         with:
           repository: lucee/lucee
           path: lucee
+          ref: ${{ steps.lucee-branch.outputs.ref }}
 
       - name: Run Lucee Test Suite
         uses: lucee/script-runner@main
